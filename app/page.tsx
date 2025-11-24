@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import DecisionForm from '@/components/DecisionForm';
 import TensorGrid from '@/components/TensorGrid';
 import AuditReport from '@/components/AuditReport';
 import { DecisionInput, AssessmentResult, CRITERIA } from '@/types';
-import { Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { Sparkles, ChevronDown, ChevronUp, GitCompare } from 'lucide-react';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
@@ -52,14 +53,23 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white shadow-md border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex items-center gap-3">
-            <Sparkles className="w-10 h-10 text-blue-600" />
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">Zx3 Decision Assessment</h1>
-              <p className="text-sm text-gray-600 mt-1">
-                Multi-agent AI system for ethical decision analysis using the Zx3 tensor cube framework
-              </p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-10 h-10 text-blue-600" />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">Zx3 Decision Assessment</h1>
+                <p className="text-sm text-gray-600 mt-1">
+                  Multi-agent AI system for ethical decision analysis using the Zx3 tensor cube framework
+                </p>
+              </div>
             </div>
+            <Link
+              href="/comparison"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-3 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all shadow-md flex items-center gap-2"
+            >
+              <GitCompare className="w-5 h-5" />
+              Compare Methods
+            </Link>
           </div>
         </div>
       </header>
@@ -68,7 +78,16 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 py-8">
         {/* Introduction */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">How It Works</h2>
+          <div className="flex items-start justify-between mb-3">
+            <h2 className="text-xl font-bold text-gray-900">How It Works</h2>
+            <Link
+              href="/comparison"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
+            >
+              <GitCompare className="w-4 h-4" />
+              See how Zx3 compares to traditional methods →
+            </Link>
+          </div>
           <div className="text-gray-700 space-y-2 text-sm">
             <p>
               This tool uses <strong>6 specialized AI agents</strong> to independently assess your decision across a
