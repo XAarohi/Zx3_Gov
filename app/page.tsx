@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import DecisionForm from '@/components/DecisionForm';
 import TensorGrid from '@/components/TensorGrid';
 import AuditReport from '@/components/AuditReport';
 import { DecisionInput, AssessmentResult, CRITERIA } from '@/types';
-import { Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { Sparkles, ChevronDown, ChevronUp, FileText } from 'lucide-react';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
@@ -52,14 +53,23 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white shadow-md border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex items-center gap-3">
-            <Sparkles className="w-10 h-10 text-blue-600" />
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">Zx3 Decision Assessment</h1>
-              <p className="text-sm text-gray-600 mt-1">
-                Multi-agent AI system for ethical decision analysis using the Zx3 tensor cube framework
-              </p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-10 h-10 text-blue-600" />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">Zx3 Decision Assessment</h1>
+                <p className="text-sm text-gray-600 mt-1">
+                  Multi-agent AI system for ethical decision analysis using the Zx3 tensor cube framework
+                </p>
+              </div>
             </div>
+            <Link
+              href="/grants"
+              className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors font-medium"
+            >
+              <FileText className="w-5 h-5" />
+              Grant Formatter
+            </Link>
           </div>
         </div>
       </header>
