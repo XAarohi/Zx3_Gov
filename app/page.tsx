@@ -5,7 +5,8 @@ import DecisionForm from '@/components/DecisionForm';
 import TensorGrid from '@/components/TensorGrid';
 import AuditReport from '@/components/AuditReport';
 import { DecisionInput, AssessmentResult, CRITERIA } from '@/types';
-import { Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { Sparkles, ChevronDown, ChevronUp, Calculator } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
@@ -85,6 +86,30 @@ export default function Home() {
             </p>
           </div>
         </div>
+
+        {/* ROI Calculator Link */}
+        <Link href="/roi" className="block mb-8">
+          <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg shadow-lg p-6 border-2 border-green-200 hover:border-green-400 transition-colors">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="bg-green-600 rounded-full p-3">
+                  <Calculator className="w-8 h-8 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-1">
+                    Calculate ROI for Your Organization
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    See how much Zx3 can save while improving coverage and creating jobs
+                  </p>
+                </div>
+              </div>
+              <div className="text-green-600 font-semibold">
+                Open Calculator →
+              </div>
+            </div>
+          </div>
+        </Link>
 
         {/* Decision Form */}
         <DecisionForm onSubmit={handleSubmit} isLoading={isLoading} />
